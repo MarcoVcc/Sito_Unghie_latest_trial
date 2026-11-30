@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   defaultLandingPage: "home",
   theme: {
     // "auto" segue le date, "manual" usa selectedTheme, "off" usa il tema normale.
-    mode: "manual",
+    mode: "auto",
     // Pulsante per provare i temi in sviluppo; impostare false prima del push production.
     showThemePreviewButton: false,
     selectedTheme: "christmas",
