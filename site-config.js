@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
     schedule: [
       { theme: "halloween", start: "10-01", end: "11-15" },
       { theme: "newyear", start: "12-31", end: "01-05" },
-      { theme: "christmas", start: "12-01", end: "12-30" }
+      { theme: "christmas", start: "11-01", end: "12-30" }
     ]
   }
 };
