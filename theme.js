@@ -377,6 +377,7 @@
     const lightColors = ["#f45151", "#ffd166", "#65c8ff", "#7be495"];
     const lightHeights = [11, 39, 64, 79, 83, 75, 61, 47, 35, 27, 24, 28, 40, 57];
     const lightStrands = [...document.querySelectorAll(".seasonal-lights")];
+    const snowContainer = document.querySelector(".seasonal-snow");
 
     function randomBetween(min, max) {
       return min + Math.random() * (max - min);
@@ -398,6 +399,66 @@
         strand.append(light);
       }
     });
+
+    if (snowContainer && !snowContainer.childElementCount) {
+      for (let index = 0; index < 8; index += 1) {
+        const flake = document.createElement("span");
+        flake.className = "christmas-snowflake christmas-snowflake--css";
+        flake.textContent = index % 2 === 0 ? "❄" : "✻";
+        flake.style.left = `${randomBetween(0, 100)}%`;
+        flake.style.setProperty("--snow-size", `${randomBetween(12, 23)}px`);
+        flake.style.setProperty("--snow-drift", `${randomBetween(-90, 90)}px`);
+        flake.style.setProperty("--snow-duration", `${randomBetween(11, 19)}s`);
+        flake.style.setProperty("--snow-delay", `${randomBetween(-18, 0)}s`);
+        snowContainer.append(flake);
+      }
+
+      const snowImages = [
+        "icons/Christmas_SnowFlake_1.png",
+        "icons/Christmas_SnowFlake_5.png",
+        "icons/Christmas_SnowFlake_8.png"
+      ];
+      for (let index = 0; index < 7; index += 1) {
+        const flake = document.createElement("img");
+        flake.className = "christmas-snowflake christmas-snowflake--image";
+        flake.src = snowImages[index % snowImages.length];
+        flake.alt = "";
+        flake.style.left = `${randomBetween(0, 100)}%`;
+        flake.style.setProperty("--snow-size", `${randomBetween(17, 34)}px`);
+        flake.style.setProperty("--snow-drift", `${randomBetween(-110, 110)}px`);
+        flake.style.setProperty("--snow-duration", `${randomBetween(13, 22)}s`);
+        flake.style.setProperty("--snow-delay", `${randomBetween(-20, 0)}s`);
+        snowContainer.append(flake);
+      }
+    }
+
+    const newLights = document.querySelector(".christmas-image-lights");
+    if (newLights && !newLights.childElementCount) {
+      const lights = document.createElement("img");
+      lights.src = "icons/Christmas_Lights_1.png";
+      lights.alt = "";
+      newLights.append(lights);
+    }
+
+    const giftDecorations = document.querySelector(".christmas-gifts");
+    if (giftDecorations && !giftDecorations.childElementCount) {
+      [
+        "Christmas_Gift_1.png",
+        "Christmas_Gift_2.png",
+        "Christmas_Gift_3.png",
+        "Christmas_Gift_2.png",
+        "Christmas_Gift_1.png",
+        "Christmas_Gift_3.png",
+        "Christmas_Gift_1.png",
+        "Christmas_Gift_2.png"
+      ].forEach((file, index) => {
+        const gift = document.createElement("img");
+        gift.src = `icons/${file}`;
+        gift.alt = "";
+        gift.className = `christmas-gift christmas-gift--${index + 1}`;
+        giftDecorations.append(gift);
+      });
+    }
 
     const sleigh = document.querySelector(".seasonal-sleigh");
     if (!sleigh) return;

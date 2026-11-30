@@ -1789,7 +1789,7 @@ html[data-theme="christmas"] #treatmentModal .modal-content::before {
   left: -20px;
   width: clamp(130px, 23vw, 220px);
   height: clamp(54px, 9vh, 82px);
-  background-image: url("icons/christmas-garland.svg");
+  background-image: url("icons/christmas-wire.svg");
   opacity: 0.62;
   transform: rotate(-8deg);
 }
@@ -1804,7 +1804,7 @@ html[data-theme="christmas"] #treatmentModal .modal-content::after {
   content: "";
   z-index: 0;
   pointer-events: none;
-  background: url("icons/christmas-garland.svg") center / contain no-repeat;
+  background: url("icons/christmas-wire.svg") center / contain no-repeat;
   opacity: 0.58;
   transform: scaleX(-1) rotate(-8deg);
 }
@@ -2242,7 +2242,7 @@ html[data-theme="christmas"] .seasonal-background-decorations {
   position: absolute;
   inset: 0;
   overflow: visible;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -2260,7 +2260,7 @@ html[data-theme="christmas"] .seasonal-decorations {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  z-index: 5;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -2273,6 +2273,12 @@ html[data-theme="newyear"] .seasonal-decorations {
   pointer-events: none;
 }
 
+html[data-theme="christmas"] body > .header,
+html[data-theme="christmas"] body > .page-hero,
+html[data-theme="christmas"] body > .filters,
+html[data-theme="christmas"] body > .treatments,
+html[data-theme="christmas"] body > main,
+html[data-theme="christmas"] body > .site-footer,
 html[data-theme="newyear"] body > .header,
 html[data-theme="newyear"] body > .page-hero,
 html[data-theme="newyear"] body > .filters,
@@ -2360,6 +2366,155 @@ html[data-theme="newyear"] .seasonal-fireworks {
   pointer-events: none;
 }
 
+.seasonal-snow {
+  display: none;
+}
+
+html[data-theme="christmas"] .seasonal-snow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  width: var(--snow-size, 22px);
+  height: var(--snow-size, 22px);
+  opacity: 0.62;
+  animation: christmas-snow-fall var(--snow-duration, 16s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.christmas-snowflake--css {
+  color: #f5fbff;
+  font-size: var(--snow-size, 22px);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 7px rgba(169, 220, 255, 0.8);
+}
+
+.christmas-snowflake--image {
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(177, 223, 255, 0.56));
+}
+
+@keyframes christmas-snow-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  50% { transform: translate3d(22px, 50vh, 0) rotate(180deg); }
+  100% { transform: translate3d(var(--snow-drift, -40px), 112vh, 0) rotate(360deg); }
+}
+
+.christmas-image-lights {
+  position: absolute;
+  top: 55vh;
+  left: 5vw;
+  width: clamp(11rem, 31vw, 25rem);
+  opacity: 0.68;
+  filter: drop-shadow(0 0 10px rgba(255, 225, 150, 0.25));
+}
+
+.christmas-image-lights img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.christmas-gifts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.christmas-gift {
+  position: absolute;
+  bottom: 1vh;
+  width: clamp(5rem, 9vw, 8rem);
+  height: auto;
+  opacity: 0.78;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.3));
+}
+
+.christmas-gift--1 {
+  left: 2vw;
+  width: clamp(5rem, 8vw, 7rem);
+  transform: rotate(-7deg);
+}
+
+.christmas-gift--2 {
+  left: clamp(6rem, 9vw, 8.5rem);
+  bottom: 2vh;
+  width: clamp(4.5rem, 6vw, 5.5rem);
+  transform: rotate(5deg);
+}
+
+.christmas-gift--3 {
+  right: 4vw;
+  width: clamp(4.8rem, 7vw, 6.3rem);
+  transform: rotate(6deg);
+}
+
+.christmas-gift--4 {
+  left: clamp(10rem, 16vw, 15rem);
+  bottom: 0.5vh;
+  width: clamp(3.8rem, 5vw, 4.8rem);
+  transform: rotate(-4deg);
+}
+
+.christmas-gift--5 {
+  right: clamp(8rem, 12vw, 11rem);
+  bottom: 2vh;
+  width: clamp(4rem, 5.5vw, 5rem);
+  transform: rotate(3deg);
+}
+
+.christmas-gift--6 {
+  left: clamp(15rem, 22vw, 21rem);
+  bottom: 2.4vh;
+  width: clamp(3.5rem, 4.5vw, 4.3rem);
+  transform: rotate(7deg);
+}
+
+.christmas-gift--7 {
+  right: clamp(13rem, 19vw, 17rem);
+  bottom: 0.6vh;
+  width: clamp(3.7rem, 4.8vw, 4.5rem);
+  transform: rotate(-5deg);
+}
+
+.christmas-gift--8 {
+  right: clamp(17rem, 25vw, 23rem);
+  bottom: 2.2vh;
+  width: clamp(3.3rem, 4vw, 3.9rem);
+  transform: rotate(4deg);
+}
+
+.christmas-snowman {
+  position: absolute;
+  top: 72vh;
+  right: clamp(1rem, 8vw, 7rem);
+  width: clamp(5rem, 8vw, 7rem);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+  animation: christmas-snowman-bob 4.5s ease-in-out infinite;
+}
+
+.christmas-snowman img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes christmas-snowman-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
 @keyframes newyear-stars-twinkle {
   from { opacity: 0.28; }
   to { opacity: 0.82; }
@@ -2373,6 +2528,10 @@ html[data-theme="newyear"] .seasonal-fireworks {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme="christmas"] .seasonal-snow {
+    display: none;
+  }
+
   html[data-theme="newyear"] .seasonal-decorations::before {
     animation: none;
     opacity: 0.5;
@@ -2542,8 +2701,8 @@ html[data-theme="newyear"] .seasonal-fireworks {
   z-index: 1;
   top: 0;
   left: 0;
-  width: clamp(17rem, 37vw, 34rem);
-  aspect-ratio: 630 / 200;
+  width: clamp(7rem, 19vw, 20rem);
+  aspect-ratio: 7 / 4;
   opacity: 0;
   will-change: transform, opacity;
   filter: drop-shadow(0 0 12px rgba(255, 228, 168, 0.35)) drop-shadow(0 9px 18px rgba(4, 17, 12, 0.35));
@@ -2676,6 +2835,15 @@ html[data-theme="newyear"] .seasonal-fireworks {
 }
 
 @media (max-width: 640px) {
+  .christmas-gift--1 { left: 1vw; width: 3.8rem; }
+  .christmas-gift--2 { left: 3.1rem; width: 3rem; }
+  .christmas-gift--4 { left: 5.6rem; width: 2.8rem; }
+  .christmas-gift--6 { left: 8rem; width: 2.5rem; }
+  .christmas-gift--3 { right: 1vw; width: 3.5rem; }
+  .christmas-gift--5 { right: 3rem; width: 2.8rem; }
+  .christmas-gift--7 { right: 5.5rem; width: 2.5rem; }
+  .christmas-gift--8 { right: 7.8rem; width: 2.3rem; }
+
   .seasonal-pumpkins--right {
     top: 54vh;
     width: 5.75rem;
@@ -2736,7 +2904,7 @@ html[data-theme="newyear"] .seasonal-fireworks {
   }
 
   .seasonal-sleigh {
-    width: clamp(15rem, 70vw, 22rem);
+    width: clamp(4.5rem, 21vw, 9rem);
   }
 }
 
@@ -2774,6 +2942,10 @@ html[data-theme="newyear"] .seasonal-fireworks {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme="christmas"] .christmas-snowman {
+    animation: none;
+  }
+
   .seasonal-ghost::before,
   .seasonal-ghost > img {
     animation: none;
@@ -2802,3 +2974,6 @@ html[data-theme="newyear"] .seasonal-fireworks {
   }
 
 }
+
+/* === INIZIO MODIFICHE EDITOR VISUALE === */
+/* === FINE MODIFICHE EDITOR VISUALE === */

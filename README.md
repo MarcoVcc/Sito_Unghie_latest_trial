@@ -1,13 +1,17 @@
 # Gestione contenuti
 
-Questo progetto permette di aggiornare quasi tutto senza toccare la logica principale del sito.
+## Editor visuale
 
-I file che userai piu spesso sono:
+Per modificare gli elementi del sito con anteprima desktop e telefono:
 
-1. `treatments.json`
-2. `Listino_info.md`
-3. `events.json`
-4. `site-config.js`
+1. Apri `Updated/editor.html` con Live Server in VS Code.
+2. Scegli pagina, tema e dimensione dell'anteprima.
+3. Seleziona o trascina un elemento e regola larghezza, posizione, rotazione e opacita. Per altre modifiche apri `Proprieta CSS avanzate` e inserisci la proprieta e il valore, ad esempio `color` e `#7b2cbf`.
+4. Premi `Salva modifiche` e scegli il file `Updated/style.css` nella finestra del browser.
+
+L'editor aggiorna direttamente `style.css`, aggiungendo o sostituendo il blocco tra `INIZIO MODIFICHE EDITOR VISUALE` e `FINE MODIFICHE EDITOR VISUALE`. Il resto del foglio di stile rimane com'e. Se il browser non permette la scrittura diretta, scarica `style.css`: sostituisci con quel file `Updated/style.css`.
+
+I file `editor.html`, `editor.css` ed `editor.js` sono esclusi dal Git tramite `Updated/.gitignore`; `style.css` resta invece tracciato e va incluso nel commit e nel push.
 
 ## Flusso consigliato per il listino
 

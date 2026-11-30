@@ -1,14 +1,14 @@
 window.SITE_CONFIG = {
-  umamiEnabled: true,
+  umamiEnabled: false,
   umamiWebsiteId: "d5955fa0-bba7-43d1-929b-6f62bb11d097",
   // toggle rapido: "listino" oppure "home"
   defaultLandingPage: "home",
   theme: {
     // "auto" segue le date, "manual" usa selectedTheme, "off" usa il tema normale.
-    mode: "auto",
+    mode: "manual",
     // Pulsante per provare i temi in sviluppo; impostare false prima del push production.
     showThemePreviewButton: false,
-    selectedTheme: "halloween",
+    selectedTheme: "christmas",
     // Date annuali nel formato MM-DD; la data finale è inclusa.
     schedule: [
       { theme: "halloween", start: "10-01", end: "11-15" },
